@@ -1,0 +1,38 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+    ext.androidPluginVersion = '9.3.1'
+    
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:$androidPluginVersion"
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
+
+apply from: "variables.gradle"
+
+// Capacitor's library asks for its own Android plugin version: use one version for everything
+subprojects {
+    buildscript {
+        configurations.classpath.resolutionStrategy.eachDependency { d ->
+            if (d.requested.group == 'com.android.tools.build' && d.requested.name == 'gradle') d.useVersion rootProject.ext.androidPluginVersion
+        }
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

@@ -1,0 +1,7 @@
+{
+  "appId": "online.rhduer.anc",
+  "appName": "Maternal Health",
+  "webDir": "dist-android",
+  "android": { "allowMixedContent": false, "backgroundColor": "#0A3529" },
+  "plugins": { "SystemBars": { "style": "DARK" } }
+}

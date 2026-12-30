@@ -1,0 +1,10 @@
+node_modules/
+dist-android/
+release/
+*.log
+.vscode/
+# The signing key must never be in the repository (see README.md)
+*.jks
+*.keystore
+keystore.properties
+local.properties
